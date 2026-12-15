@@ -835,6 +835,18 @@ p {
   text-underline-offset: 3px;
 }
 
+.wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.wa-link svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
 .footer-note {
   max-width: 62ch;
   margin: 1.2rem 0 0;
