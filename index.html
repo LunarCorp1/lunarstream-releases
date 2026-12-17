@@ -132,7 +132,7 @@
             <span class="badge">Android</span>
           </div>
           <h3>Android APK</h3>
-          <p>Universal APK for phones and tablets, arm64 and armv7. Allow installs from your browser when Android asks.</p>
+          <p>Universal APK - works on every Android phone and tablet (32-bit and 64-bit). Allow installs from your browser when Android asks.</p>
           <a class="button" data-download="android" href="https://github.com/LunarCorp1/lunarstream-releases/releases">Download APK</a>
           <p class="meta" id="meta-android">Latest release from GitHub</p>
         </article>
@@ -344,6 +344,29 @@
         return matches[0];
       }
 
+      // The landing page always offers the universal APK: it runs on every ARM
+      // phone and tablet. Per-ABI builds (-arm64, -armv7) are only for the in-app
+      // updater, which detects the device itself. Fall back to any APK when a
+      // release has no universal build.
+      function androidAsset(release) {
+        if (!release) return null;
+        var apks = (release.assets || []).filter(function (asset) {
+          return /\.apk$/i.test(asset.name || '');
+        });
+        var universal = apks.filter(function (asset) {
+          return /^LunarStream-android-[\d.]+\.apk$/i.test(asset.name || '');
+        });
+        if (universal.length) {
+          universal.sort(function (a, b) {
+            var at = Date.parse(a.updated_at || a.created_at || '') || 0;
+            var bt = Date.parse(b.updated_at || b.created_at || '') || 0;
+            return bt - at;
+          });
+          return universal[0];
+        }
+        return newestAsset(release, '.apk');
+      }
+
       function newestRelease(releases, test) {
         var found = releases.filter(test);
         found.sort(function (a, b) {
@@ -426,8 +449,8 @@
         list.appendChild(frag);
       }
 
-      function updateCard(key, release, extension) {
-        var asset = newestAsset(release, extension);
+      function updateCard(key, release, pickAsset) {
+        var asset = pickAsset(release);
         if (!asset) return;
         var links = document.querySelectorAll('[data-download="' + key + '"]');
         var meta = document.getElementById('meta-' + key);
@@ -490,11 +513,11 @@
           var desktop = newestRelease(published, function (release) { return release.tag_name === 'desktop-latest'; });
 
           renderReleases(published.slice(0, 8));
-          updateCard('android', android, '.apk');
-          updateCard('windows', desktop, '.exe');
+          updateCard('android', android, androidAsset);
+          updateCard('windows', desktop, function (release) { return newestAsset(release, '.exe'); });
 
           if (platform === 'android') {
-            var apk = newestAsset(android, '.apk');
+            var apk = androidAsset(android);
             if (apk) heroPrimary.href = apk.browser_download_url;
           } else if (platform === 'windows') {
             var exe = newestAsset(desktop, '.exe');
