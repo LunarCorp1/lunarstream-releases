@@ -1,0 +1,17 @@
+{
+  "android": {
+    "versionCode": 6,
+    "versionName": "1.4.0",
+    "url": "https://github.com/LunarCorp1/lunarstream-releases/releases/download/android-v1.4.0/LunarStream-android-1.4.0.apk",
+    "abiUrls": {
+      "arm64-v8a": "https://github.com/LunarCorp1/lunarstream-releases/releases/download/android-v1.4.0/LunarStream-android-1.4.0-arm64.apk",
+      "armeabi-v7a": "https://github.com/LunarCorp1/lunarstream-releases/releases/download/android-v1.4.0/LunarStream-android-1.4.0-armv7.apk"
+    },
+    "notes": "Resumable downloads you can watch while downloading, a downloads badge, TV/D-pad support, playlists, coming up, reviews, calmer player states, faster stream transport and a much smaller APK."
+  },
+  "desktop": {
+    "version": "1.0.4",
+    "url": "",
+    "notes": ""
+  }
+}
